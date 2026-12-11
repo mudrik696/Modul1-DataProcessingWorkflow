@@ -1,0 +1,9 @@
+$ docker compose up --abort-on-container-failure
+
+processor-1  | Input: /data/input.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+processor-1 exited with code 0
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+validator-1 exited with code 0

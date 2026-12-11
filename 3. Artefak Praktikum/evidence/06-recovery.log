@@ -1,0 +1,15 @@
+﻿=== 3.6 Recovery: FAIL_MODE=0, rerun ===
+ Container 3artefakpraktikum-processor-1  Recreate
+ Container 3artefakpraktikum-processor-1  Recreated
+ Container 3artefakpraktikum-validator-1  Recreate
+ Container 3artefakpraktikum-validator-1  Recreated
+Attaching to processor-1, validator-1
+processor-1  | Input: /data/input.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+
+[Kprocessor-1 exited with code 0
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+[Kvalidator-1 exited with code 0

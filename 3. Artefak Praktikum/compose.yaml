@@ -1,0 +1,23 @@
+services:
+  processor:
+    image: python:3.12-alpine
+    environment:
+      FAIL_MODE: "0"
+      INPUT_PATH: "/data/input.csv"
+    volumes:
+      - ./data:/data:ro
+      - ./output:/output
+      - ./processor:/processor:ro
+    working_dir: /processor
+    command: ["python", "process.py"]
+
+  validator:
+    image: python:3.12-alpine
+    depends_on:
+      processor:
+        condition: service_completed_successfully
+    volumes:
+      - ./output:/output:ro
+      - ./validator:/validator:ro
+    working_dir: /validator
+    command: ["python", "validate.py"]

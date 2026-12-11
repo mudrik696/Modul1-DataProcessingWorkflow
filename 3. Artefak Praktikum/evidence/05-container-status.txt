@@ -1,0 +1,12 @@
+﻿
+=== docker compose ps ===
+NAME                            IMAGE                COMMAND                SERVICE     CREATED         STATUS                     PORTS
+3artefakpraktikum-processor-1   python:3.12-alpine   "python process.py"    processor   6 seconds ago   Exited (0) 3 seconds ago   
+3artefakpraktikum-validator-1   python:3.12-alpine   "python validate.py"   validator   6 seconds ago   Exited (0) 1 second ago    
+
+=== docker compose logs ===
+processor-1  | Input: /data/input.csv
+validator-1  | Validation passed
+processor-1  | Unique records: 3
+validator-1  | Validated logical records: 3
+processor-1  | Output: /output/processed.csv

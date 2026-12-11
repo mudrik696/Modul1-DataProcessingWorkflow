@@ -1,0 +1,3 @@
+﻿NAME                          IMAGE                       COMMAND                  SERVICE     CREATED         STATUS                    PORTS
+student-starter-processor-1   student-starter-processor   "python /app/processΓÇª"   processor   4 seconds ago   Exited (1) 1 second ago   
+student-starter-validator-1   student-starter-validator   "python /app/validatΓÇª"   validator   4 seconds ago   Created                   

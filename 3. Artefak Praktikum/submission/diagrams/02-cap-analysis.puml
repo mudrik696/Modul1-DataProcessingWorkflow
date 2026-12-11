@@ -1,0 +1,18 @@
+@startuml
+title CAP Analysis - Distributed Data System
+left to right direction
+rectangle "Distributed Data System" as sys
+rectangle "Consistency (C)" as c
+rectangle "Availability (A)" as a
+rectangle "Partition Tolerance (P)" as p
+sys --> c
+sys --> a
+sys --> p
+
+note bottom
+Under network partition, a distributed system
+cannot simultaneously guarantee C and A.
+For this local lab, CAP is an architectural
+reasoning exercise, not a claim about Docker Compose itself.
+end note
+@enduml

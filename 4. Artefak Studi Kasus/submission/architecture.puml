@@ -1,0 +1,29 @@
+@startuml
+title Idempotent Local Payment Processing Workflow
+
+skinparam componentStyle rectangle
+
+rectangle "payment-events.csv\n(normal or duplicate input)" as source
+
+component "Processor\nprocess.py" as processor
+database "processed.csv\none logical record per event_id" as output
+component "Validator\nvalidate.py" as validator
+
+source --> processor : read CSV
+processor --> output : temp file then\natomic replace
+output --> validator : read output
+processor ..> validator : depends_on:\nservice_completed_successfully
+processor ..> source : rerun / recovery\n(FAIL_MODE=0, same input\n=> same logical output)
+
+note right of processor
+  Idempotency key: event_id
+  Keep the first record per event_id
+  Sort by event_id before writing
+end note
+
+note bottom of validator
+  Failure point: processor exits on
+  FAIL_MODE=1 or unreadable input.
+  Recovery: reset FAIL_MODE=0 and rerun.
+end note
+@enduml

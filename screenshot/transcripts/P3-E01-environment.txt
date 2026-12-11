@@ -1,0 +1,5 @@
+﻿=== 3.1 Environment Verification ===
+Docker version 28.4.0, build d8eb465
+Docker Compose version v2.39.4-desktop.1
+Server Version: 28.4.0
+docker compose config -q: OK (no output / no errors)

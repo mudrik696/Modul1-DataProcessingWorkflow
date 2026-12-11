@@ -1,0 +1,4 @@
+﻿Traceback (most recent call last):
+  File "/processor/process.py", line 16, in <module>
+    raise FileNotFoundError(f"Input tidak ditemukan: {INPUT}")
+FileNotFoundError: Input tidak ditemukan: /data/does-not-exist.csv

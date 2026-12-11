@@ -1,0 +1,12 @@
+﻿
+=== docker compose ps -a (after failure) ===
+processor-1   Exited (1)   <- failure
+validator-1   Created      <- did not run
+
+=== docker compose logs (after failure) ===
+processor-1  | Traceback (most recent call last):
+processor-1  |   File "/processor/process.py", line 13, in <module>
+processor-1  |     raise RuntimeError("Intentional failure injection: FAIL_MODE=1")
+processor-1  | RuntimeError: Intentional failure injection: FAIL_MODE=1
+
+Diagnosis: layer = Configuration (FAIL_MODE=1 deliberately injected); the processor exits before writing output, and the validator is not started.

@@ -1,0 +1,17 @@
+@startuml
+title Idempotent Pipeline Design
+start
+:Receive input records;
+:Use event_id as idempotency key;
+:Deduplicate duplicate event_id;
+:Sort deterministically;
+:Write processed.csv via temporary file;
+:Replace output atomically;
+:Validate uniqueness and expected result;
+stop
+
+note right
+Same logical input + same event_id
+=> same logical output after rerun.
+end note
+@enduml

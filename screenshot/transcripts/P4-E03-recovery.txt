@@ -1,0 +1,25 @@
+$ FAIL_MODE=1 docker compose up --abort-on-container-failure
+
+processor-1  | PROCESSOR FAILURE: intentional failure requested by FAIL_MODE=1
+service "processor" didn't complete successfully: exit 1
+
+--- status after failure ---
+processor-1   Exited (1)   <- failure
+validator-1   Created      <- did not run
+
+$ FAIL_MODE=0 docker compose up --abort-on-container-failure
+
+processor-1  | Processor completed: physical_rows=4 duplicate_rows=0 unique_event_ids=4
+processor-1  | Output written atomically: /output/processed.csv
+processor-1 exited with code 0
+validator-1  | Validation passed: 4 logical records
+validator-1 exited with code 0
+
+--- output/processed.csv after recovery ---
+event_id,customer_id,amount,event_type
+P001,C101,150000,PAYMENT
+P002,C102,75000,PAYMENT
+P003,C101,50000,REFUND
+P004,C103,200000,PAYMENT
+
+sha256 after recovery: cd3447d7149a5c5b8a7061ee8301903ed6430722a7171ca1698576d17d110c7d

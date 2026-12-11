@@ -1,0 +1,4 @@
+event_id,customer_id,amount,event_type
+P001,C101,150000,PAYMENT
+P002,C102,NOT_A_NUMBER,PAYMENT
+P003,C101,50000,REFUND

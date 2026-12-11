@@ -1,0 +1,95 @@
+﻿#1 [internal] load local bake definitions
+#1 reading from stdin 1.61kB done
+#1 DONE 0.0s
+
+#2 [processor internal] load build definition from Dockerfile
+#2 transferring dockerfile: 138B 0.0s done
+#2 DONE 0.0s
+
+#3 [validator internal] load build definition from Dockerfile
+#3 transferring dockerfile: 141B 0.0s done
+#3 DONE 0.0s
+
+#4 [validator internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.6s
+
+#5 [validator internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [processor internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [validator internal] load build context
+#7 transferring context: 33B 0.0s done
+#7 DONE 0.0s
+
+#8 [processor internal] load build context
+#8 transferring context: 32B 0.0s done
+#8 DONE 0.0s
+
+#9 [processor 1/3] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#9 DONE 0.1s
+
+#10 [validator 2/3] WORKDIR /app
+#10 CACHED
+
+#11 [validator 3/3] COPY validate.py /app/validate.py
+#11 CACHED
+
+#12 [processor 3/3] COPY process.py /app/process.py
+#12 CACHED
+
+#13 [validator] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:eccbd4d8dff044e69840045028018b7b9a18a46d3af1e78e2beb6e66f7a899d3 done
+#13 exporting config sha256:4e78be547a475f1469b92ab196dd7c34ef865c6cf9a0623adef449b3aa38f2f5 done
+#13 exporting attestation manifest sha256:90a830a9dca421cb6b39039be0b437402f0e25df56d50ab51cbe0582c396d558 0.1s done
+#13 exporting manifest list sha256:a2e1f75b0a656eb99fef11dba64c6d000d6b8c13dcfd7d451d25ac4886131c18
+#13 ...
+
+#14 [processor] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:4a56e488c9b9ca8ae8f5864bbb13a4ee61dfa38031f50c4fa1b6fbb836e1c0dc done
+#14 exporting config sha256:1b64f917091f45e7670466b118e2789fa20d788d0bda1f2d05f4fac51aa21912 done
+#14 exporting attestation manifest sha256:2f56b98c0c9ca59a41dc6fc06ea3a5b84336eb4296acec8fdd873af3147f5f06 0.1s done
+#14 exporting manifest list sha256:e292f950e8d62e81e275d79f83d2ec2e53674d28ac679dd9716935b18a414c20 0.0s done
+#14 naming to docker.io/library/student-starter-processor:latest done
+#14 unpacking to docker.io/library/student-starter-processor:latest 0.0s done
+#14 DONE 0.3s
+
+#13 [validator] exporting to image
+#13 exporting manifest list sha256:a2e1f75b0a656eb99fef11dba64c6d000d6b8c13dcfd7d451d25ac4886131c18 0.0s done
+#13 naming to docker.io/library/student-starter-validator:latest 0.0s done
+#13 unpacking to docker.io/library/student-starter-validator:latest 0.0s done
+#13 DONE 0.4s
+
+#15 [processor] resolving provenance for metadata file
+#15 DONE 0.1s
+
+#16 [validator] resolving provenance for metadata file
+#16 DONE 0.0s
+ student-starter-processor  Built
+ student-starter-validator  Built
+ Network student-starter_default  Creating
+ Network student-starter_default  Created
+ Container student-starter-processor-1  Creating
+ Container student-starter-processor-1  Created
+ Container student-starter-validator-1  Creating
+ Container student-starter-validator-1  Created
+Attaching to processor-1, validator-1
+processor-1  | Processor completed: physical_rows=3 duplicate_rows=0 unique_event_ids=3
+processor-1  | Output written atomically: /output/processed.csv
+
+[Kprocessor-1 exited with code 0
+validator-1  | VALIDATOR FAILURE: amount is not numeric
+[31m[1mAborting on container exit...[0m
+
+[Kvalidator-1 exited with code 4
+ Container student-starter-validator-1  Stopping
+ Container student-starter-validator-1  Stopped
+ Container student-starter-processor-1  Stopping
+ Container student-starter-processor-1  Stopped

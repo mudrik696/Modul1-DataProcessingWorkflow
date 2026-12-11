@@ -1,0 +1,19 @@
+﻿=== Input duplicate: data/input-duplicate.csv ===
+Physical input records (excluding header): 4
+Unique event_id: 1001, 1002, 1003 => 3
+
+--- output run 1 ---
+event_id,customer,amount,status
+1001,C01,50000,processed
+1002,C02,75000,processed
+1003,C03,30000,processed
+
+--- output run 2 ---
+event_id,customer,amount,status
+1001,C01,50000,processed
+1002,C02,75000,processed
+1003,C03,30000,processed
+
+sha256 run 1: dc0a81b8808723f9d6a673f92f29dd0c6f7f742a7214ff73c29bec79c6f22790
+sha256 run 2: dc0a81b8808723f9d6a673f92f29dd0c6f7f742a7214ff73c29bec79c6f22790
+RESULT: hashes identical -> rerun produced the same logical output.

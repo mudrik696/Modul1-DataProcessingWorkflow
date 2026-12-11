@@ -1,0 +1,36 @@
+@startuml
+title Lambda vs Kappa - Architectural Comparison
+left to right direction
+
+rectangle "Event / Data Source" as src
+
+rectangle "Lambda Architecture" as lambda {
+  rectangle "Batch Layer" as batch
+  rectangle "Speed Layer" as speed
+  rectangle "Serving Layer" as serving
+  batch --> serving
+  speed --> serving
+}
+
+rectangle "Kappa Architecture" as kappa {
+  rectangle "Streaming Log" as log
+  rectangle "Stream Processing" as stream
+  rectangle "Serving State" as state
+  log --> stream
+  stream --> state
+}
+
+src --> batch
+src --> speed
+src --> log
+
+note bottom of lambda
+Two processing paths.
+Trade-off: flexibility vs operational complexity.
+end note
+
+note bottom of kappa
+One streaming path.
+Trade-off: simpler architecture vs replay/log requirements.
+end note
+@enduml

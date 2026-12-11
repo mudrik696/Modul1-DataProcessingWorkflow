@@ -1,0 +1,59 @@
+﻿name: 3artefakpraktikum
+services:
+  processor:
+    command:
+      - python
+      - process.py
+    environment:
+      FAIL_MODE: "0"
+      INPUT_PATH: /data/input.csv
+    image: python:3.12-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: C:\Users\Dell\OneDrive - Politeknik Elektronika Negeri Surabaya\Documents\Sains data\sem 5\Data Processing Workflow\Modul 1\3. Artefak Praktikum\data
+        target: /data
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: C:\Users\Dell\OneDrive - Politeknik Elektronika Negeri Surabaya\Documents\Sains data\sem 5\Data Processing Workflow\Modul 1\3. Artefak Praktikum\output
+        target: /output
+        bind:
+          create_host_path: true
+      - type: bind
+        source: C:\Users\Dell\OneDrive - Politeknik Elektronika Negeri Surabaya\Documents\Sains data\sem 5\Data Processing Workflow\Modul 1\3. Artefak Praktikum\processor
+        target: /processor
+        read_only: true
+        bind:
+          create_host_path: true
+    working_dir: /processor
+  validator:
+    command:
+      - python
+      - validate.py
+    depends_on:
+      processor:
+        condition: service_completed_successfully
+        required: true
+    image: python:3.12-alpine
+    networks:
+      default: null
+    volumes:
+      - type: bind
+        source: C:\Users\Dell\OneDrive - Politeknik Elektronika Negeri Surabaya\Documents\Sains data\sem 5\Data Processing Workflow\Modul 1\3. Artefak Praktikum\output
+        target: /output
+        read_only: true
+        bind:
+          create_host_path: true
+      - type: bind
+        source: C:\Users\Dell\OneDrive - Politeknik Elektronika Negeri Surabaya\Documents\Sains data\sem 5\Data Processing Workflow\Modul 1\3. Artefak Praktikum\validator
+        target: /validator
+        read_only: true
+        bind:
+          create_host_path: true
+    working_dir: /validator
+networks:
+  default:
+    name: 3artefakpraktikum_default

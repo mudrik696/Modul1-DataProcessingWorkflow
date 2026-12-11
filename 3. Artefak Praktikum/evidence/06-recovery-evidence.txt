@@ -1,0 +1,24 @@
+﻿=== Recovery verification ===
+=== 3.6 Recovery: FAIL_MODE=0, rerun ===
+ Container 3artefakpraktikum-processor-1  Recreate
+ Container 3artefakpraktikum-processor-1  Recreated
+ Container 3artefakpraktikum-validator-1  Recreate
+ Container 3artefakpraktikum-validator-1  Recreated
+Attaching to processor-1, validator-1
+processor-1  | Input: /data/input.csv
+processor-1  | Unique records: 3
+processor-1  | Output: /output/processed.csv
+
+[Kprocessor-1 exited with code 0
+validator-1  | Validation passed
+validator-1  | Validated logical records: 3
+
+[Kvalidator-1 exited with code 0
+
+--- output/processed.csv ---
+event_id,customer,amount,status
+1001,C01,50000,processed
+1002,C02,75000,processed
+1003,C03,30000,processed
+
+sha256: dc0a81b8808723f9d6a673f92f29dd0c6f7f742a7214ff73c29bec79c6f22790

@@ -1,0 +1,13 @@
+﻿=== 3.6 Failure Injection: FAIL_MODE=1 ===
+ Network 3artefakpraktikum_default  Creating
+ Network 3artefakpraktikum_default  Created
+ Container 3artefakpraktikum-processor-1  Creating
+ Container 3artefakpraktikum-processor-1  Created
+ Container 3artefakpraktikum-validator-1  Creating
+ Container 3artefakpraktikum-validator-1  Created
+Attaching to processor-1, validator-1
+processor-1  | Traceback (most recent call last):
+processor-1  |   File "/processor/process.py", line 13, in <module>
+processor-1  |     raise RuntimeError("Intentional failure injection: FAIL_MODE=1")
+processor-1  | RuntimeError: Intentional failure injection: FAIL_MODE=1
+service "processor" didn't complete successfully: exit 1

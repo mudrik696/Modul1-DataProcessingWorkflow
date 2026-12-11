@@ -1,0 +1,19 @@
+@startuml
+title DPW Modul 1 - Local Data Processing Workflow
+left to right direction
+skinparam componentStyle rectangle
+
+rectangle "data/input.csv" as input
+component "Processor\nprocess.py" as processor
+rectangle "output/processed.csv" as output
+component "Validator\nvalidate.py" as validator
+
+input --> processor : read events
+processor --> output : deterministic write
+output --> validator : validate result
+
+note bottom of processor
+Idempotency key:
+event_id
+end note
+@enduml

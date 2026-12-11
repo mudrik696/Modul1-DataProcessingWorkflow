@@ -1,0 +1,7 @@
+$ INPUT_PATH=/data/payment-events.csv FAIL_MODE=0 docker compose up --abort-on-container-failure
+
+processor-1  | Processor completed: physical_rows=4 duplicate_rows=0 unique_event_ids=4
+processor-1  | Output written atomically: /output/processed.csv
+processor-1 exited with code 0
+validator-1  | Validation passed: 4 logical records
+validator-1 exited with code 0

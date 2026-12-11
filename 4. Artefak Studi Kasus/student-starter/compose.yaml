@@ -1,0 +1,20 @@
+services:
+  processor:
+    build: ./processor
+    environment:
+      INPUT_PATH: "${INPUT_PATH:-/data/payment-events.csv}"
+      OUTPUT_PATH: "${OUTPUT_PATH:-/output/processed.csv}"
+      FAIL_MODE: "${FAIL_MODE:-0}"
+    volumes:
+      - ./data:/data:ro
+      - ./output:/output
+
+  validator:
+    build: ./validator
+    depends_on:
+      processor:
+        condition: service_completed_successfully
+    environment:
+      OUTPUT_PATH: "${OUTPUT_PATH:-/output/processed.csv}"
+    volumes:
+      - ./output:/output:ro
