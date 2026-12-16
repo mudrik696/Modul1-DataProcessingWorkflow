@@ -1,4 +1,4 @@
-﻿
+
 === docker compose ps ===
 NAME                            IMAGE                COMMAND                SERVICE     CREATED         STATUS                     PORTS
 3artefakpraktikum-processor-1   python:3.12-alpine   "python process.py"    processor   6 seconds ago   Exited (0) 3 seconds ago   

@@ -1,4 +1,4 @@
-﻿=== Recovery verification ===
+=== Recovery verification ===
 === 3.6 Recovery: FAIL_MODE=0, rerun ===
  Container 3artefakpraktikum-processor-1  Recreate
  Container 3artefakpraktikum-processor-1  Recreated

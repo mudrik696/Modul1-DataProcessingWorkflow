@@ -1,4 +1,4 @@
-﻿=== Input duplicate: data/input-duplicate.csv ===
+=== Input duplicate: data/input-duplicate.csv ===
 Physical input records (excluding header): 4
 Unique event_id: 1001, 1002, 1003 => 3
 

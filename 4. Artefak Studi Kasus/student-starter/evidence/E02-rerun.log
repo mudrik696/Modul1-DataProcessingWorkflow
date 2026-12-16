@@ -1,4 +1,4 @@
-﻿=== E02 Duplicate Input & Rerun ===
+=== E02 Duplicate Input & Rerun ===
 input file: /data/payment-events-duplicate.csv
 physical data rows: 5
 unique event_id: P001, P002, P003, P004 => 4

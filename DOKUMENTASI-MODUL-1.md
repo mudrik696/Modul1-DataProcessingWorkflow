@@ -563,3 +563,61 @@ mengoordinasikan concurrent writer.
 | 4.4 Implementation & AC | Selesai |
 | 4.5 Evidence E01–E03 | Selesai |
 | 5.3 Refleksi | Selesai |
+
+---
+
+## 10. Lampiran Screenshot & Path Evidence
+
+Semua gambar di bawah berada di folder `screenshot/` dan dirender dari transcript
+UTF-8 hasil eksekusi nyata. Transcript mentah tersedia di
+`screenshot/transcripts/`.
+
+### 10.1 Bagian 3 — Eksperimen & Analisis
+
+| Evidence | Path screenshot | Path transcript |
+|---|---|---|
+| E01 — Environment | `screenshot/M1-E01-environment.png` | `screenshot/transcripts/P3-E01-environment.txt` |
+| E02 — Successful Run | `screenshot/M1-E02-successful-run.png` | `screenshot/transcripts/P3-E02-successful-run.txt` |
+| E03 — Workflow | `screenshot/M1-E03-workflow.png` | — (diagram arsitektur) |
+| E04 — Idempotency | `screenshot/M1-E04-idempotency.png` | `screenshot/transcripts/P3-E04-idempotency.txt` |
+| E05 — Failure | `screenshot/M1-E05-failure.png` | `screenshot/transcripts/P3-E05-failure.txt` |
+| E06 — Recovery | `screenshot/M1-E06-recovery.png` | `screenshot/transcripts/P3-E06-recovery.txt` |
+
+![M1 E01 Environment](screenshot/M1-E01-environment.png)
+
+![M1 E02 Successful Run](screenshot/M1-E02-successful-run.png)
+
+![M1 E03 Workflow](screenshot/M1-E03-workflow.png)
+
+![M1 E04 Idempotency](screenshot/M1-E04-idempotency.png)
+
+![M1 E05 Failure](screenshot/M1-E05-failure.png)
+
+![M1 E06 Recovery](screenshot/M1-E06-recovery.png)
+
+### 10.2 Bagian 4 — Tantangan Mandiri
+
+| Evidence | Path screenshot | Path transcript |
+|---|---|---|
+| E01 — Successful Run | `screenshot/M4-E01-success.png` | `screenshot/transcripts/P4-E01-success.txt` |
+| E02 — Rerun / Duplicate | `screenshot/M4-E02-rerun.png` | `screenshot/transcripts/P4-E02-rerun.txt` |
+| E03 — Recovery | `screenshot/M4-E03-recovery.png` | `screenshot/transcripts/P4-E03-recovery.txt` |
+
+![M4 E01 Success](screenshot/M4-E01-success.png)
+
+![M4 E02 Rerun](screenshot/M4-E02-rerun.png)
+
+![M4 E03 Recovery](screenshot/M4-E03-recovery.png)
+
+### 10.3 Log mentah pendukung
+
+| Lokasi | Isi |
+|---|---|
+| `3. Artefak Praktikum/evidence/01-environment.txt` | Verifikasi environment |
+| `3. Artefak Praktikum/evidence/02-normal-output.txt` | Output pipeline normal |
+| `3. Artefak Praktikum/evidence/04-idempotency-test.txt` | Hash run 1, duplicate, run 2 |
+| `3. Artefak Praktikum/evidence/05-container-status.txt` | Status container |
+| `3. Artefak Praktikum/evidence/06-failure-evidence.txt` | Bukti failure & recovery |
+| `4. Artefak Studi Kasus/student-starter/evidence/E01-success.log` | Run sukses Bagian 4 |
+| `4. Artefak Studi Kasus/student-starter/evidence/E02-rerun.log` | Rerun/duplicate Bagian 4 |
+| `4. Artefak Studi Kasus/student-starter/evidence/E03-recovery.log` | Recovery Bagian 4 |

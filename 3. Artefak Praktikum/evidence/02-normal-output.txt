@@ -1,4 +1,4 @@
-﻿=== output/processed.csv ===
+=== output/processed.csv ===
 event_id,customer,amount,status
 1001,C01,50000,processed
 1002,C02,75000,processed

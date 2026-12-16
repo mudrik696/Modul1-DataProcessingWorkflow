@@ -1,4 +1,4 @@
-﻿
+
 === docker compose ps -a (after failure) ===
 processor-1   Exited (1)   <- failure
 validator-1   Created      <- did not run

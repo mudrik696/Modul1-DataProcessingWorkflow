@@ -1,4 +1,4 @@
-﻿name: 3artefakpraktikum
+name: 3artefakpraktikum
 services:
   processor:
     command:
